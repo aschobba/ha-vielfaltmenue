@@ -1,0 +1,25 @@
+skip_day:
+  fields:
+    dates:
+      required: true
+      example: "2026-12-18"
+      selector:
+        date:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: vielfaltmenue
+
+unskip_day:
+  fields:
+    dates:
+      required: true
+      example: "2026-12-18"
+      selector:
+        date:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: vielfaltmenue

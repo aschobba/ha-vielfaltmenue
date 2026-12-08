@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VielfaltMenü",
+        "description": "Melde dich mit Kundennummer und Passwort von bestellung.vielfaltmenue.com an. Die Integration liest nur den Speiseplan und bestellt nie etwas.",
+        "data": {
+          "customer_number": "Kundennummer",
+          "password": "Passwort"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Die Anmeldung für Kundennummer {customer_number} funktioniert nicht mehr. Bitte das aktuelle Passwort eingeben.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Kundennummer oder Passwort ist falsch.",
+      "cannot_connect": "VielfaltMenü ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Diese Kundennummer ist bereits eingerichtet.",
+      "reauth_successful": "Anmeldung aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "VielfaltMenü-Optionen",
+        "data": {
+          "weeks_ahead": "Wochen nach der aktuellen Woche laden",
+          "order_deadline": "Bestellschluss (Uhrzeit am Werktag davor)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "meals": {
+        "name": "Essen"
+      }
+    },
+    "sensor": {
+      "meal_today": {
+        "name": "Essen heute"
+      },
+      "meal_tomorrow": {
+        "name": "Essen morgen"
+      },
+      "meal_next": {
+        "name": "Nächstes Essen"
+      },
+      "days_not_ordered": {
+        "name": "Nicht bestellte Tage"
+      },
+      "next_unordered_day": {
+        "name": "Nächster Tag ohne Bestellung"
+      },
+      "milk_today": {
+        "name": "Milch heute"
+      },
+      "milk_tomorrow": {
+        "name": "Milch morgen"
+      },
+      "cost_this_week": {
+        "name": "Kosten diese Woche"
+      },
+      "cost_next_week": {
+        "name": "Kosten nächste Woche"
+      },
+      "cost_this_month": {
+        "name": "Kosten dieser Monat"
+      },
+      "cost_last_month": {
+        "name": "Kosten letzter Monat"
+      },
+      "top_dishes": {
+        "name": "Top-10 Gerichte"
+      }
+    },
+    "binary_sensor": {
+      "cart_open": {
+        "name": "Warenkorb nicht abgeschickt"
+      }
+    }
+  },
+  "services": {
+    "skip_day": {
+      "name": "Tag bewusst auslassen",
+      "description": "Tage als bewusst nicht bestellt markieren, damit Erinnerungen sie ignorieren.",
+      "fields": {
+        "dates": {
+          "name": "Daten",
+          "description": "Ein oder mehrere Daten."
+        },
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "Nur für dieses Konto (optional)."
+        }
+      }
+    },
+    "unskip_day": {
+      "name": "Auslassen zurücknehmen",
+      "description": "Tage wieder als nicht bestellt zählen.",
+      "fields": {
+        "dates": {
+          "name": "Daten",
+          "description": "Ein oder mehrere Daten."
+        },
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "Nur für dieses Konto (optional)."
+        }
+      }
+    }
+  }
+}

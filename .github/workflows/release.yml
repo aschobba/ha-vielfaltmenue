@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches manifest.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VER=$(python3 -c "import json;print(json.load(open('custom_components/vielfaltmenue/manifest.json'))['version'])")
+          if [ "$TAG" != "$VER" ]; then echo "Tag $TAG != manifest $VER"; exit 1; fi
+      - name: Build zip
+        run: cd custom_components/vielfaltmenue && zip -r ../../vielfaltmenue.zip . -x '__pycache__/*'
+      - name: Release notes from CHANGELOG
+        run: |
+          python3 - <<'EOF'
+          import os, re
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"^## \[?{re.escape(tag)}\]?.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+          open("notes.md", "w", encoding="utf-8").write((m.group(1).strip() if m else "Siehe CHANGELOG.md") + "\n")
+          EOF
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: vielfaltmenue.zip
+          body_path: notes.md

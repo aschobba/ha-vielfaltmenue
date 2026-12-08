@@ -1,0 +1,12 @@
+{
+  "domain": "vielfaltmenue",
+  "name": "VielfaltMenü",
+  "codeowners": ["@aschobba"],
+  "config_flow": true,
+  "documentation": "https://github.com/aschobba/ha-vielfaltmenue",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/aschobba/ha-vielfaltmenue/issues",
+  "requirements": [],
+  "version": "0.6.0"
+}
