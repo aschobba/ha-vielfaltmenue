@@ -117,9 +117,9 @@ class NextMealSensor(_ClockSensor):
         super().__init__(coordinator, "meal_next")
 
     def _next(self) -> DayPlan | None:
-        today = dt_util.now().date()
+        start = self.coordinator.next_meal_start()
         for day, plan in (self.coordinator.data or {}).items():
-            if day >= today and plan.ordered_meals:
+            if day >= start and plan.ordered_meals:
                 return plan
         return None
 

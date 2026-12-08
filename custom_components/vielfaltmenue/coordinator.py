@@ -20,8 +20,10 @@ from .api import (
     VielfaltMenueError,
 )
 from .const import (
+    CONF_MEAL_DONE,
     CONF_ORDER_DEADLINE,
     CONF_WEEKS_AHEAD,
+    DEFAULT_MEAL_DONE,
     DEFAULT_ORDER_DEADLINE,
     DEFAULT_WEEKS_AHEAD,
     DOMAIN,
@@ -91,14 +93,33 @@ class VielfaltMenueCoordinator(DataUpdateCoordinator[dict[date, DayPlan]]):
     def weeks_ahead(self) -> int:
         return int(self.config_entry.options.get(CONF_WEEKS_AHEAD, DEFAULT_WEEKS_AHEAD))
 
-    @property
-    def deadline_time(self) -> time:
-        raw = str(self.config_entry.options.get(CONF_ORDER_DEADLINE, DEFAULT_ORDER_DEADLINE))
+    @staticmethod
+    def _parse_time(raw: object, fallback: time) -> time:
         try:
-            hh, mm = raw.split(":")[:2]
+            hh, mm = str(raw).split(":")[:2]
             return time(int(hh), int(mm))
         except ValueError:
-            return time(11, 0)
+            return fallback
+
+    @property
+    def deadline_time(self) -> time:
+        return self._parse_time(
+            self.config_entry.options.get(CONF_ORDER_DEADLINE, DEFAULT_ORDER_DEADLINE),
+            time(11, 0),
+        )
+
+    @property
+    def meal_done_time(self) -> time:
+        return self._parse_time(
+            self.config_entry.options.get(CONF_MEAL_DONE, DEFAULT_MEAL_DONE), time(12, 30)
+        )
+
+    def next_meal_start(self) -> date:
+        """First day 'Next meal' looks at: today until lunch is over, then tomorrow."""
+        now = dt_util.now()
+        if now.time() >= self.meal_done_time:
+            return now.date() + timedelta(days=1)
+        return now.date()
 
     def order_deadline(self, day: date) -> datetime:
         """Last moment to place a new order for `day`: previous Mon-Fri at deadline_time."""

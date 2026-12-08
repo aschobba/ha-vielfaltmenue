@@ -30,7 +30,9 @@ from homeassistant.helpers.selector import (
 from .api import VielfaltMenueApi, VielfaltMenueAuthError, VielfaltMenueError
 from .const import (
     CONF_CUSTOMER_NUMBER,
+    CONF_MEAL_DONE,
     CONF_ORDER_DEADLINE,
+    DEFAULT_MEAL_DONE,
     DEFAULT_ORDER_DEADLINE,
     CONF_WEEKS_AHEAD,
     DEFAULT_WEEKS_AHEAD,
@@ -126,6 +128,7 @@ class VielfaltMenueOptionsFlow(OptionsFlow):
                 data={
                     CONF_WEEKS_AHEAD: int(user_input[CONF_WEEKS_AHEAD]),
                     CONF_ORDER_DEADLINE: str(user_input[CONF_ORDER_DEADLINE])[:5],
+                    CONF_MEAL_DONE: str(user_input[CONF_MEAL_DONE])[:5],
                 }
             )
         opts = self.config_entry.options
@@ -144,6 +147,10 @@ class VielfaltMenueOptionsFlow(OptionsFlow):
                     vol.Required(
                         CONF_ORDER_DEADLINE,
                         default=opts.get(CONF_ORDER_DEADLINE, DEFAULT_ORDER_DEADLINE),
+                    ): TimeSelector(),
+                    vol.Required(
+                        CONF_MEAL_DONE,
+                        default=opts.get(CONF_MEAL_DONE, DEFAULT_MEAL_DONE),
                     ): TimeSelector(),
                 }
             ),

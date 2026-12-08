@@ -33,7 +33,8 @@
         "title": "VielfaltMenü-Optionen",
         "data": {
           "weeks_ahead": "Wochen nach der aktuellen Woche laden",
-          "order_deadline": "Bestellschluss (Uhrzeit am Werktag davor)"
+          "order_deadline": "Bestellschluss (Uhrzeit am Werktag davor)",
+          "meal_done_time": "„Nächstes Essen“ springt zum nächsten Tag um"
         }
       }
     }

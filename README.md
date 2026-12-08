@@ -34,7 +34,7 @@ Den Ordner `custom_components/vielfaltmenue` aus dem [neuesten Release](https://
 |---|---|---|
 | `calendar.…_essen` | Ganztägige Termine mit dem bestellten Essen; bewusst ausgelassene Tage als „Kein Essen (bewusst nicht bestellt)“ | Beschreibung mit Menülinie und Milch |
 | `sensor.…_essen_heute` / `…_essen_morgen` | Gericht, „Nichts bestellt“, „Bewusst nicht bestellt“ oder „Kein Essen“ | `meals`, `extras`, `offered`, `order_deadline`, `order_open`, `cancel_open`, `skipped` |
-| `sensor.…_nachstes_essen` | nächstes bestelltes Gericht | wie oben, `date` |
+| `sensor.…_nachstes_essen` | nächstes bestelltes Gericht – heute bis 12:30 Uhr (einstellbar), danach ab morgen | wie oben, `date` |
 | `sensor.…_nicht_bestellte_tage` | Anzahl Tage mit Angebot, offener Bestellfrist und ohne Bestellung | `dates`, `next_date`, `next_deadline`, `deadlines`, `skipped` |
 | `sensor.…_nachster_tag_ohne_bestellung` | Datum | `order_open`, `order_deadline`, `days_until`, `offered` |
 | `sensor.…_milch_heute` / `…_milch_morgen` | z. B. „Schokomilch“ oder „Keine“ | `ordered`, `available` |
@@ -53,6 +53,7 @@ Neue Bestellungen sind standardmäßig **bis 11:00 Uhr am Werktag davor** mögli
 
 - **Wochen nach der aktuellen Woche laden** (Standard 2, max. 6)
 - **Bestellschluss** (Standard 11:00)
+- **„Nächstes Essen“ springt um** (Standard 12:30) – ab dieser Uhrzeit zeigt der Sensor schon das nächste Essen nach heute
 
 ## Aktionen
 

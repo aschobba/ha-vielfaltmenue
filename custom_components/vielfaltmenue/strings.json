@@ -33,7 +33,8 @@
         "title": "VielfaltMenü options",
         "data": {
           "weeks_ahead": "Weeks to load after the current week",
-          "order_deadline": "Order deadline (time on the previous working day)"
+          "order_deadline": "Order deadline (time on the previous working day)",
+          "meal_done_time": "\"Next meal\" moves on to the next day at"
         }
       }
     }

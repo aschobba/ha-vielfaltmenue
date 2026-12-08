@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.1] – 2026-12-08
+
+- „Nächstes Essen“ springt nach dem Mittagessen (Standard 12:30, in den Optionen einstellbar) zum nächsten Tag mit Bestellung, statt erst um Mitternacht
+
 ## [0.6.0] – 2026-12-08
 
 Erste öffentliche Version.
