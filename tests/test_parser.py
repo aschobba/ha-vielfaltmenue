@@ -108,5 +108,55 @@ class ReauthTest(unittest.TestCase):
             asyncio.run(self._api(False, "always").get_week(2026, 51))
 
 
+class LoginAnswerTest(unittest.TestCase):
+    """Only HTTP 401/403/422 means wrong credentials; odd answers are temporary."""
+
+    def _login(self, status: int, body: str):
+        class Resp:
+            def __init__(self):
+                self.status = status
+
+            async def text(self):
+                return body
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *exc):
+                return False
+
+        class Session:
+            def post(self, *a, **k):
+                return Resp()
+
+        client = api.VielfaltMenueApi(Session(), "1", "x")
+        asyncio.run(client.login())
+        return client
+
+    def test_ok(self) -> None:
+        c = self._login(200, '{"token": "abc", "iframe": "f", "adresse": {"Name1": "B", "Name2": "A"}}')
+        self.assertEqual(c.frame, "f")
+        self.assertEqual(c.display_name, "A B")
+
+    def test_wrong_password(self) -> None:
+        with self.assertRaises(api.VielfaltMenueAuthError):
+            self._login(401, '"login fehlgeschlagen"')
+
+    def test_html_is_temporary(self) -> None:
+        with self.assertRaises(api.VielfaltMenueError) as ctx:
+            self._login(200, "<html>Wartungsarbeiten</html>")
+        self.assertNotIsInstance(ctx.exception, api.VielfaltMenueAuthError)
+
+    def test_no_token_is_temporary(self) -> None:
+        with self.assertRaises(api.VielfaltMenueError) as ctx:
+            self._login(200, "{}")
+        self.assertNotIsInstance(ctx.exception, api.VielfaltMenueAuthError)
+
+    def test_server_error_is_temporary(self) -> None:
+        with self.assertRaises(api.VielfaltMenueError) as ctx:
+            self._login(503, "")
+        self.assertNotIsInstance(ctx.exception, api.VielfaltMenueAuthError)
+
+
 if __name__ == "__main__":
     unittest.main()

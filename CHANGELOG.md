@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.2] – 2026-12-11
+
+- Fix: Eine ungewöhnliche Antwort beim Login (z. B. Wartungsseite statt JSON) löste fälschlich „Erneut anmelden“ aus. Jetzt gilt nur ein echtes „Login fehlgeschlagen“ (HTTP 401) als falsches Passwort; alles andere ist ein vorübergehender Fehler, die Integration versucht es beim nächsten Abruf einfach wieder.
+
 ## [0.6.1] – 2026-12-08
 
 - „Nächstes Essen“ springt nach dem Mittagessen (Standard 12:30, in den Optionen einstellbar) zum nächsten Tag mit Bestellung, statt erst um Mitternacht

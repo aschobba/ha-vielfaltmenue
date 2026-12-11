@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from html.parser import HTMLParser
+import json
 import logging
 
 import aiohttp
@@ -309,19 +310,27 @@ class VielfaltMenueApi:
                 headers={"Accept": "application/json", "Accept-Language": "de"},
                 timeout=TIMEOUT,
             ) as resp:
+                # Wrong customer number or password: HTTP 401 with "login fehlgeschlagen".
+                # Only this counts as an authentication problem; everything else
+                # (maintenance page, HTML instead of JSON, 5xx) is temporary.
                 if resp.status in (401, 403, 422):
                     raise VielfaltMenueAuthError(f"Login rejected ({resp.status})")
                 if resp.status != 200:
                     raise VielfaltMenueError(f"Login failed with HTTP {resp.status}")
-                try:
-                    data = await resp.json(content_type=None)
-                except ValueError as err:
-                    raise VielfaltMenueAuthError("Login returned no JSON") from err
+                body = await resp.text()
         except aiohttp.ClientError as err:
             raise VielfaltMenueError(f"Connection error: {err}") from err
 
+        try:
+            data = json.loads(body)
+        except ValueError as err:
+            _LOGGER.debug("Unexpected login answer: %s", body[:200])
+            raise VielfaltMenueError(
+                "Login answered without JSON (server busy or under maintenance?)"
+            ) from err
         if not isinstance(data, dict) or not data.get("token"):
-            raise VielfaltMenueAuthError("Login returned no token")
+            _LOGGER.debug("Unexpected login answer: %s", str(data)[:200])
+            raise VielfaltMenueError("Login answered without a token")
 
         self._token = str(data["token"])
         self.frame = str(data.get("iframe") or DEFAULT_FRAME)
